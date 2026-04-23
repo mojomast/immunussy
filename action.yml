@@ -1,0 +1,24 @@
+name: 'Immune'
+description: 'Immunology-inspired anxiety journal analysis'
+author: 'mojomast'
+branding:
+  icon: shield
+  color: green
+inputs:
+  journal-dir:
+    description: 'Directory containing anxiety journal YAML files'
+    required: false
+    default: '.anxiety-log'
+  output-file:
+    description: 'Output report file path'
+    required: false
+    default: 'IMMUNE-REPORT.md'
+runs:
+  using: 'composite'
+  steps:
+    - name: Build and Run Immune
+      shell: bash
+      run: |
+        cd ${{ github.action_path }}
+        go build -o immune .
+        ./immune -journal-dir "${{ inputs.journal-dir }}" -output "${{ inputs.output-file }}"
